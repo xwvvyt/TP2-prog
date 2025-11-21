@@ -3,23 +3,17 @@ package ca.qc.bdeb.sim.animation;
 import javafx.geometry.Point2D;
 
 public class Camera {
-    protected Point2D position = Point2D.ZERO;
-    protected Point2D velocite = Point2D.ZERO;
-    protected Point2D acceleration = new Point2D(0, 600);
+    private Point2D positionCamera;
+    private Personnage personnage;
 
-    public Camera(Point2D position, Point2D velocite, Point2D acceleration, Point2D positionCamera) {
-        this.position = position;
-        this.velocite = velocite;
-        this.acceleration = acceleration;
-        this.positionCamera = positionCamera;
+    public Camera(Personnage personnage) {
+        this.personnage = personnage;
+        this.positionCamera = Point2D.ZERO;
     }
 
-    private Point2D positionCamera;
     public Point2D coordoEcran(Point2D positionMonde) {
         return positionMonde.subtract(positionCamera);
     }
-// ...
-// Getters/Setters au besoin
 
     public Point2D getPositionCamera() {
         return positionCamera;
@@ -30,7 +24,8 @@ public class Camera {
     }
 
     public void update(double deltaTemps) {
-        positionCamera =
-                positionCamera.add(velocite.multiply(deltaTemps));
+        Point2D cameraTarget = personnage.getCentre().subtract(new Point2D(MainJavaFX.WIDTH / 2.0, MainJavaFX.HEIGHT / 2.0));
+
+        positionCamera = cameraTarget;
     }
 }

@@ -1,5 +1,4 @@
 package ca.qc.bdeb.sim.animation;
-
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -7,13 +6,12 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Pane;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.util.Random;
 
 public class MainJavaFX extends Application {
-    public static final double WIDTH = 640, HEIGHT = 480;
+    public static final double WIDTH = 1500, HEIGHT = 580;
 
     public static void main(String[] args) {
         launch(args);
@@ -48,12 +46,7 @@ public class MainJavaFX extends Application {
             public void handle(long temps) {
                 double deltaTemps = (temps - dernierTemps) * 1e-9;
                 partie.update(deltaTemps);
-
-                context.setFill(Color.gray(0.2));
-                context.fillRect(0, 0, WIDTH, HEIGHT);
-
-                partie.draw(context, camera);
-
+                partie.draw(context, partie.getCamera());
                 dernierTemps = temps;
             }
         };
