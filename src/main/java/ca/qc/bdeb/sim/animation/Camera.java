@@ -24,8 +24,9 @@ public class Camera {
     }
 
     public void update(double deltaTemps) {
-        Point2D cameraTarget = personnage.getCentre().subtract(new Point2D(MainJavaFX.WIDTH / 2.0, MainJavaFX.HEIGHT / 2.0));
+        Point2D cameraTarget = personnage.getCentre().subtract(new Point2D((MainJavaFX.WIDTH * 20 / 100), MainJavaFX.HEIGHT - 144));
 
-        positionCamera = cameraTarget;
+        //positionCamera = cameraTarget;
+        positionCamera = new Point2D(cameraTarget.getX(), 100);;
     }
 }

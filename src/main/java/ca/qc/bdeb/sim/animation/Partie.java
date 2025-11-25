@@ -21,13 +21,13 @@ public class Partie {
     }
 
     public void draw(GraphicsContext context, Camera camera) {
-        double bgX = -camera.getPositionCamera().getX() * 2; // 0.5 = parallax speed
-        double bgY = -camera.getPositionCamera().getY() * 2;
+        double bgX = -camera.getPositionCamera().getX() * 1.5; // 2 = parallax speed
+        double bgY = -camera.getPositionCamera().getY();
 
         double bgWidth = background.getWidth();
         double bgHeight = background.getHeight();
 
-        int tilesX = (int) Math.ceil(MainJavaFX.WIDTH / bgWidth) + 2;
+        int tilesX = (int) Math.ceil(15600 / bgWidth);
         int tilesY = (int) Math.ceil(MainJavaFX.HEIGHT / bgHeight) + 2;
 
         double startX = (bgX % bgWidth) - bgWidth;

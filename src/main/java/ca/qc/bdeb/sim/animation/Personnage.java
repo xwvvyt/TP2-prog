@@ -9,14 +9,13 @@ import javafx.scene.paint.Color;
 public class Personnage extends ObjetDuJeu {
     // position = coin en haut à gauche du personnage
     protected Point2D taille = new Point2D(120, 60);
-
     // Physique
     protected Point2D acceleration = new Point2D(0, 600);
     protected boolean toucheLeSol;
 
     public Personnage() {
         position = new Point2D(
-                MainJavaFX.WIDTH / 2.0 - taille.getX() / 2.0,
+                0,
                 MainJavaFX.HEIGHT - taille.getY());
         velocite = Point2D.ZERO;
         toucheLeSol = true;
@@ -71,17 +70,12 @@ public class Personnage extends ObjetDuJeu {
 
     @Override
     public void draw(GraphicsContext context, Camera camera) {
-        context.setFill(Color.web("#3de5c1ff"));
+        //context.setFill(Color.web("#3de5c1ff"));
 
         var coordoEcran = camera.coordoEcran(position);
 
-        try {
-            context.drawImage(new Image("camelot1.png"),
-                    coordoEcran.getX(), coordoEcran.getY());
-        } catch (Exception e) {
-            // Fallback if image not found
-            context.fillRect(coordoEcran.getX(), coordoEcran.getY(),
-                    taille.getX(), taille.getY());
-        }
+        context.drawImage(new Image("camelot1.png"),
+                coordoEcran.getX(),coordoEcran.getY());
+
     }
 }
