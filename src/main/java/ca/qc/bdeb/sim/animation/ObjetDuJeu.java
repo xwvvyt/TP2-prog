@@ -12,6 +12,7 @@ public abstract class ObjetDuJeu {
     public abstract void draw(GraphicsContext context, Camera camera);
 
     protected void updatePhysique(double deltaTemps) {
+
         velocite = velocite.add(acceleration.multiply(deltaTemps));
         position = position.add(velocite.multiply(deltaTemps));
     }

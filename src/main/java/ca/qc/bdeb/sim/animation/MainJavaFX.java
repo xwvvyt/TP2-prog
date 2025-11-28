@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -52,25 +53,10 @@ public class MainJavaFX extends Application {
         };
         timer.start();
 
-        //***********************************************************************************************//
-        scene.setOnKeyPressed((e) -> {
-            if (e.getCode() == KeyCode.Z) {
-                // Z pour lancer un journal vers le haut
 
-            } else {
-                Input.setKeyPressed(e.getCode(), true);
-            }
-        });
-        //**********************************************************************************************//
-        scene.setOnKeyPressed((e) -> {
-            if (e.getCode() == KeyCode.X) {
-                // X pour lancer un journal vers l’avant
-                Platform.exit();
-            } else {
-                Input.setKeyPressed(e.getCode(), true);
-            }
-        });
-        //*********************************************************************************************//
+
+
+
 
 
 

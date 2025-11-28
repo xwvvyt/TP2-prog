@@ -4,41 +4,54 @@ import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
-import javafx.scene.paint.Color;
 
 public class Personnage extends ObjetDuJeu {
-    // position = coin en haut à gauche du personnage
+
     protected Point2D taille = new Point2D(120, 60);
-    // Physique
     protected Point2D acceleration = new Point2D(0, 600);
 
     protected boolean toucheLeSol;
-    private double dernierLancer=0;
-    private static final double DL =0;
+
+    // --- COOLDOWN ---
+    private double tempsDepuisDernierTir = 0;
+    private static final double DELAI_LANCER = 0.5;  // 0.5 sec entre tirs
 
     public Personnage() {
         position = new Point2D(
                 0,
-                MainJavaFX.HEIGHT - taille.getY());
+                MainJavaFX.HEIGHT - taille.getY()
+        );
         velocite = Point2D.ZERO;
         toucheLeSol = true;
     }
 
-    public Journaux lancerJournaux(double masse){
+    // --- TIR ---
+    public Journaux lancerJournaux(double masse, double deltaTemps) {
 
+        // On augmente le compteur de temps
+        tempsDepuisDernierTir += deltaTemps;
+
+        // Si aucun bouton de tir → ne rien faire
         boolean toucherX = Input.isKeyPressed(KeyCode.X);
         boolean toucherZ = Input.isKeyPressed(KeyCode.Z);
         boolean toucherShift = Input.isKeyPressed(KeyCode.SHIFT);
 
-        // Si aucune touche de tir → ne rien lancer
         if (!toucherX && !toucherZ)
             return null;
 
+        // cooldown non terminé ?
+        if (tempsDepuisDernierTir < DELAI_LANCER)
+            return null;
+
+        // reset cooldown
+        tempsDepuisDernierTir = 0;
+
+        // Force du lancé
         Point2D quantiteMouv;
 
         if (toucherZ)
             quantiteMouv = new Point2D(900, -900);
-        else    // ici on sait que toucherX == true
+        else
             quantiteMouv = new Point2D(150, -1100);
 
         if (toucherShift)
@@ -47,15 +60,16 @@ public class Personnage extends ObjetDuJeu {
         // vitesse du journal
         Point2D vitesseJ = velocite.add(quantiteMouv.multiply(1.0 / masse));
 
-        // position de départ = centre du personnage
+        // Position = centre du personnage
         Point2D positionJ = getCentre();
 
         return new Journaux(positionJ, vitesseJ, masse);
     }
 
-
     @Override
     public void update(double deltaTemps) {
+
+        // --- DEBUT UPDATE ---
         boolean gauche = Input.isKeyPressed(KeyCode.LEFT);
         boolean droite = Input.isKeyPressed(KeyCode.RIGHT);
 
@@ -64,7 +78,6 @@ public class Personnage extends ObjetDuJeu {
                 velocite.getY()
         );
 
-        // Mouvement horizontal
         if (gauche) {
             acceleration = new Point2D(-1000, acceleration.getY());
         } else if (droite) {
@@ -77,11 +90,8 @@ public class Personnage extends ObjetDuJeu {
             acceleration = new Point2D(0, acceleration.getY());
         }
 
-        // Sauter avec Espace ou Flèche vers le haut
-        boolean jump = Input.isKeyPressed(KeyCode.SPACE)
-                || Input.isKeyPressed(KeyCode.UP);
+        boolean jump = Input.isKeyPressed(KeyCode.SPACE) || Input.isKeyPressed(KeyCode.UP);
 
-        // Sauter = donner une vitesse vers le haut
         if (toucheLeSol && jump) {
             velocite = new Point2D(velocite.getX(), -300);
             toucheLeSol = false;
@@ -103,15 +113,12 @@ public class Personnage extends ObjetDuJeu {
 
     @Override
     public void draw(GraphicsContext context, Camera camera) {
-        //context.setFill(Color.web("#3de5c1ff"));
-
         var coordoEcran = camera.coordoEcran(position);
 
-        context.drawImage(new Image("camelot1.png"),
-                coordoEcran.getX(),coordoEcran.getY());
-
+        context.drawImage(
+                new Image("camelot1.png"),
+                coordoEcran.getX(),
+                coordoEcran.getY()
+        );
     }
-
-
-
 }
