@@ -64,7 +64,7 @@ public class Personnage extends ObjetDuJeu {
         }
 
         position = new Point2D(
-                Math.clamp(position.getX(), 0, MainJavaFX.WIDTH - taille.getX()),
+                Math.clamp(position.getX(), 0, 15600 + 143 - taille.getX()),
                 Math.clamp(position.getY(), 0, MainJavaFX.HEIGHT - taille.getY())
         );
     }
