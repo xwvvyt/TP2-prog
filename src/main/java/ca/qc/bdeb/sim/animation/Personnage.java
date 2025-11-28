@@ -11,7 +11,10 @@ public class Personnage extends ObjetDuJeu {
     protected Point2D taille = new Point2D(120, 60);
     // Physique
     protected Point2D acceleration = new Point2D(0, 600);
+
     protected boolean toucheLeSol;
+    private double dernierLancer=0;
+    private static final double DL =0;
 
     public Personnage() {
         position = new Point2D(
@@ -19,6 +22,35 @@ public class Personnage extends ObjetDuJeu {
                 MainJavaFX.HEIGHT - taille.getY());
         velocite = Point2D.ZERO;
         toucheLeSol = true;
+    }
+
+    public Journaux lancerJournaux(double masse){
+
+        boolean toucherX = Input.isKeyPressed(KeyCode.X);
+        boolean toucherZ = Input.isKeyPressed(KeyCode.Z);
+        boolean toucherShift = Input.isKeyPressed(KeyCode.SHIFT);
+
+        // Si aucune touche de tir → ne rien lancer
+        if (!toucherX && !toucherZ)
+            return null;
+
+        Point2D quantiteMouv;
+
+        if (toucherZ)
+            quantiteMouv = new Point2D(900, -900);
+        else    // ici on sait que toucherX == true
+            quantiteMouv = new Point2D(150, -1100);
+
+        if (toucherShift)
+            quantiteMouv = quantiteMouv.multiply(1.5);
+
+        // vitesse du journal
+        Point2D vitesseJ = velocite.add(quantiteMouv.multiply(1.0 / masse));
+
+        // position de départ = centre du personnage
+        Point2D positionJ = getCentre();
+
+        return new Journaux(positionJ, vitesseJ, masse);
     }
 
 

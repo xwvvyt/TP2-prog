@@ -1,74 +1,46 @@
 package ca.qc.bdeb.sim.animation;
 
-import javafx.application.Platform;
 import javafx.geometry.Point2D;
-import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.input.KeyCode;
+import javafx.scene.image.Image;
+import javafx.scene.paint.Color;
 
 import java.util.Random;
 
-public class Journaux extends ObjetDuJeu{
-    Random r = new Random();
-    private Personnage personnage;
-    private boolean toucherX= Input.isKeyPressed(KeyCode.X);
-    private boolean toucherZ= Input.isKeyPressed(KeyCode.Z);
-    private boolean toucherSHift = Input.isKeyPressed(KeyCode.SHIFT);
-    private   int gravité= 1500;
-    private int qtmouv;
-    private Point2D position =personnage.getCentre() ;
+public class Journaux extends ObjetDuJeu {
+
+    Image image ;
     private Point2D vitesse;
-    private double masse= r.nextDouble(1,2);
 
+    private final double gravite = 1500;
 
+    public Journaux(Point2D positionDepart, Point2D vitesseDepart, double masse) {
+        this.position = positionDepart;
+        this.vitesse = vitesseDepart;
 
-
-public Journaux(Personnage personnage){
-    this.position= position;
-    this.vitesse= vitesse;
-
-}
+        image= new Image("journal.png");
+    }
 
     @Override
     public void update(double deltaTemps) {
 
 
-        if (toucherX = true) {
+        vitesse = vitesse.add(0, gravite * deltaTemps);
 
+        position = position.add(vitesse.multiply(deltaTemps));
 
-        } else {
-
+        if (position.getY() >= MainJavaFX.HEIGHT - 20) {  // 20 = hauteur approximative du journal
+            position = new Point2D(position.getX(), MainJavaFX.HEIGHT - 20);
+            vitesse = Point2D.ZERO;  // s’arrête
         }
-    if(toucherZ=true){
-
-    }
-    else{
-
-    }
-    vitesse= vitesse.add(0, gravité*deltaTemps);
-
-
-
-
-
-    }
-
-    public boolean isToucherX() {
-        return toucherX;
-    }
-
-    public boolean isToucherY() {
-        return toucherZ;
     }
 
     @Override
     public void draw(GraphicsContext context, Camera camera) {
 
-        Canvas c= new Canvas();
-        GraphicsContext j = c.getGraphicsContext2D();
-        j.fillRect(60,60,90,60);
+        var posEcran = camera.coordoEcran(position);
 
-
+        context.setFill(Color.BROWN);
+        context.fillRect(posEcran.getX(), posEcran.getY(), 40, 20);
     }
-
 }
