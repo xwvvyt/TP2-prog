@@ -8,16 +8,20 @@ public class Partie {
     private Personnage personnage;
     private Camera camera;
     private Image background;
-
+    Journaux journaux;
     Partie() {
         personnage = new Personnage();
         camera = new Camera(personnage);
         background = new Image("bidenj.jpg");
+        journaux= new Journaux(personnage);
+
     }
 
     public void update(double deltaTemps) {
         personnage.update(deltaTemps);
         camera.update(deltaTemps);
+        journaux.update(deltaTemps);
+
     }
 
     public void draw(GraphicsContext context, Camera camera) {

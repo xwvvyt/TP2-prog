@@ -21,6 +21,7 @@ public class Personnage extends ObjetDuJeu {
         toucheLeSol = true;
     }
 
+
     @Override
     public void update(double deltaTemps) {
         boolean gauche = Input.isKeyPressed(KeyCode.LEFT);
@@ -78,4 +79,7 @@ public class Personnage extends ObjetDuJeu {
                 coordoEcran.getX(),coordoEcran.getY());
 
     }
+
+
+
 }
