@@ -1,0 +1,87 @@
+<html>
+<head>
+<title>Flocon.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Flocon.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">ca</span><span class="s2">.</span><span class="s1">qc</span><span class="s2">.</span><span class="s1">bdeb</span><span class="s2">.</span><span class="s1">sim</span><span class="s2">.</span><span class="s1">animation</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">geometry</span><span class="s2">.</span><span class="s1">Point2D</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">canvas</span><span class="s2">.</span><span class="s1">GraphicsContext</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">paint</span><span class="s2">.</span><span class="s1">Color</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">Flocon </span><span class="s2">{</span>
+    <span class="s0">public static final </span><span class="s1">Point2D VELOCITE_INITIALE </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span><span class="s3">0</span><span class="s2">, </span><span class="s3">100</span><span class="s2">);</span>
+
+    <span class="s4">// position = coin en haut à gauche du flocon</span>
+    <span class="s0">protected </span><span class="s1">Point2D position</span><span class="s2">;</span>
+    <span class="s0">protected </span><span class="s1">Point2D taille</span><span class="s2">;</span>
+
+    <span class="s4">// Physique</span>
+    <span class="s0">protected </span><span class="s1">Point2D velocite </span><span class="s2">= </span><span class="s1">VELOCITE_INITIALE</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() * </span><span class="s3">50 </span><span class="s2">- </span><span class="s3">25</span><span class="s2">, </span><span class="s3">0</span><span class="s2">));</span>
+    <span class="s0">protected </span><span class="s1">Point2D acceleration </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span><span class="s3">0</span><span class="s2">, </span><span class="s3">200</span><span class="s2">);</span>
+
+    <span class="s0">protected </span><span class="s1">Color color</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">Flocon</span><span class="s2">() {</span>
+        <span class="s0">this</span><span class="s2">(</span><span class="s3">3</span><span class="s2">, </span><span class="s3">3</span><span class="s2">, </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">rgb</span><span class="s2">(</span><span class="s3">125</span><span class="s2">, </span><span class="s3">190</span><span class="s2">, </span><span class="s3">225</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">Flocon</span><span class="s2">(</span><span class="s0">double </span><span class="s1">w</span><span class="s2">, </span><span class="s0">double </span><span class="s1">h</span><span class="s2">, </span><span class="s1">Color color</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">position </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() * </span><span class="s1">ca.qc.bdeb.sim.animation.MainJavaFX.MainJavaFX</span><span class="s2">.</span><span class="s1">WIDTH</span><span class="s2">, </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() * </span><span class="s1">ca.qc.bdeb.sim.animation.MainJavaFX.MainJavaFX</span><span class="s2">.</span><span class="s1">HEIGHT</span><span class="s2">);</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">taille </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span><span class="s1">w</span><span class="s2">, </span><span class="s1">h</span><span class="s2">);</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">color </span><span class="s2">= </span><span class="s1">color</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">update</span><span class="s2">(</span><span class="s0">double </span><span class="s1">deltaTemps</span><span class="s2">) {</span>
+        <span class="s1">updatePhysique</span><span class="s2">(</span><span class="s1">deltaTemps</span><span class="s2">);</span>
+
+        <span class="s4">// Si un flocon sort de l'écran</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">horsDeLEcran</span><span class="s2">()) {</span>
+            <span class="s1">collisionAvecSol</span><span class="s2">();</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">protected void </span><span class="s1">collisionAvecSol</span><span class="s2">() {</span>
+        <span class="s1">recommencer</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s0">protected boolean </span><span class="s1">horsDeLEcran</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">position</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">() + </span><span class="s1">taille</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">() &gt; </span><span class="s1">ca.qc.bdeb.sim.animation.MainJavaFX.MainJavaFX</span><span class="s2">.</span><span class="s1">HEIGHT</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">protected void </span><span class="s1">updatePhysique</span><span class="s2">(</span><span class="s0">double </span><span class="s1">deltaTemps</span><span class="s2">) {</span>
+        <span class="s1">velocite </span><span class="s2">= </span><span class="s1">velocite</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">acceleration</span><span class="s2">.</span><span class="s1">multiply</span><span class="s2">(</span><span class="s1">deltaTemps</span><span class="s2">));</span>
+        <span class="s1">position </span><span class="s2">= </span><span class="s1">position</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">velocite</span><span class="s2">.</span><span class="s1">multiply</span><span class="s2">(</span><span class="s1">deltaTemps</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">recommencer</span><span class="s2">() {</span>
+        <span class="s4">// Déplace les flocons vers le haut</span>
+        <span class="s1">position </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() * </span><span class="s1">ca.qc.bdeb.sim.animation.MainJavaFX.MainJavaFX</span><span class="s2">.</span><span class="s1">WIDTH</span><span class="s2">, -</span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() * </span><span class="s3">30</span><span class="s2">);</span>
+        <span class="s1">velocite </span><span class="s2">= </span><span class="s1">VELOCITE_INITIALE</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() * </span><span class="s3">50 </span><span class="s2">- </span><span class="s3">25</span><span class="s2">, </span><span class="s3">0</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">draw</span><span class="s2">(</span><span class="s1">GraphicsContext context</span><span class="s2">) {</span>
+        <span class="s1">context</span><span class="s2">.</span><span class="s1">setFill</span><span class="s2">(</span><span class="s1">color</span><span class="s2">);</span>
+        <span class="s1">context</span><span class="s2">.</span><span class="s1">fillRect</span><span class="s2">(</span>
+                <span class="s1">position</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">(),</span>
+                <span class="s1">position</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">(),</span>
+                <span class="s1">taille</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">(),</span>
+                <span class="s1">taille</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">());</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

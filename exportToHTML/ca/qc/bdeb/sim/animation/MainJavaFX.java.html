@@ -1,0 +1,93 @@
+<html>
+<head>
+<title>ca.qc.bdeb.sim.animation.MainJavaFX.MainJavaFX.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #7a7e85;}
+.s5 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+ca.qc.bdeb.sim.animation.MainJavaFX.MainJavaFX.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">ca</span><span class="s2">.</span><span class="s1">qc</span><span class="s2">.</span><span class="s1">bdeb</span><span class="s2">.</span><span class="s1">sim</span><span class="s2">.</span><span class="s1">animation</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">animation</span><span class="s2">.</span><span class="s1">AnimationTimer</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">application</span><span class="s2">.</span><span class="s1">Application</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">application</span><span class="s2">.</span><span class="s1">Platform</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">Scene</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">canvas</span><span class="s2">.</span><span class="s1">Canvas</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">input</span><span class="s2">.</span><span class="s1">KeyCode</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">Pane</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">stage</span><span class="s2">.</span><span class="s1">Stage</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Random</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">ca.qc.bdeb.sim.animation.MainJavaFX.MainJavaFX </span><span class="s0">extends </span><span class="s1">Application </span><span class="s2">{</span>
+    <span class="s0">public static final double </span><span class="s1">WIDTH </span><span class="s2">= </span><span class="s3">1500</span><span class="s2">, </span><span class="s1">HEIGHT </span><span class="s2">= </span><span class="s3">580</span><span class="s2">;</span>
+
+    <span class="s0">public static void </span><span class="s1">main</span><span class="s2">(</span><span class="s1">String</span><span class="s2">[] </span><span class="s1">args</span><span class="s2">) {</span>
+        <span class="s1">launch</span><span class="s2">(</span><span class="s1">args</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Override</span>
+    <span class="s0">public void </span><span class="s1">start</span><span class="s2">(</span><span class="s1">Stage primaryStage</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">Exception </span><span class="s2">{</span>
+        <span class="s1">var root </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Pane</span><span class="s2">();</span>
+        <span class="s1">var scene </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Scene</span><span class="s2">(</span><span class="s1">root</span><span class="s2">, </span><span class="s1">WIDTH</span><span class="s2">, </span><span class="s1">HEIGHT</span><span class="s2">);</span>
+        <span class="s1">var canvas </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Canvas</span><span class="s2">(</span><span class="s1">WIDTH</span><span class="s2">, </span><span class="s1">HEIGHT</span><span class="s2">);</span>
+        <span class="s1">root</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">add</span><span class="s2">(</span><span class="s1">canvas</span><span class="s2">);</span>
+        <span class="s1">var context </span><span class="s2">= </span><span class="s1">canvas</span><span class="s2">.</span><span class="s1">getGraphicsContext2D</span><span class="s2">();</span>
+
+<span class="s4">//        Flocon[] flocons = new Flocon[1000];</span>
+<span class="s4">//</span>
+<span class="s4">//        for (int i = 0; i &lt; flocons.length; i++) {</span>
+<span class="s4">//            Random rnd = new Random();</span>
+<span class="s4">//            int choix = rnd.nextInt(3);</span>
+<span class="s4">//</span>
+<span class="s4">//            switch (choix) {</span>
+<span class="s4">//                case 0 -&gt; flocons[i] = new Flocon();</span>
+<span class="s4">//                case 1 -&gt; flocons[i] = new Grele();</span>
+<span class="s4">//                case 2 -&gt; flocons[i] = new FloconOscillant();</span>
+<span class="s4">//            }</span>
+<span class="s4">//        }</span>
+
+        <span class="s1">Partie partie </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Partie</span><span class="s2">();</span>
+
+        <span class="s1">var timer </span><span class="s2">= </span><span class="s0">new </span><span class="s1">AnimationTimer</span><span class="s2">() {</span>
+            <span class="s0">long </span><span class="s1">dernierTemps </span><span class="s2">= </span><span class="s1">System</span><span class="s2">.</span><span class="s1">nanoTime</span><span class="s2">();</span>
+            <span class="s1">@Override</span>
+            <span class="s0">public void </span><span class="s1">handle</span><span class="s2">(</span><span class="s0">long </span><span class="s1">temps</span><span class="s2">) {</span>
+                <span class="s0">double </span><span class="s1">deltaTemps </span><span class="s2">= (</span><span class="s1">temps </span><span class="s2">- </span><span class="s1">dernierTemps</span><span class="s2">) * </span><span class="s3">1e-9</span><span class="s2">;</span>
+                <span class="s1">partie</span><span class="s2">.</span><span class="s1">update</span><span class="s2">(</span><span class="s1">deltaTemps</span><span class="s2">);</span>
+                <span class="s1">partie</span><span class="s2">.</span><span class="s1">draw</span><span class="s2">(</span><span class="s1">context</span><span class="s2">, </span><span class="s1">partie</span><span class="s2">.</span><span class="s1">getCamera</span><span class="s2">());</span>
+                <span class="s1">dernierTemps </span><span class="s2">= </span><span class="s1">temps</span><span class="s2">;</span>
+            <span class="s2">}</span>
+        <span class="s2">};</span>
+        <span class="s1">timer</span><span class="s2">.</span><span class="s1">start</span><span class="s2">();</span>
+
+        <span class="s1">scene</span><span class="s2">.</span><span class="s1">setOnKeyPressed</span><span class="s2">((</span><span class="s1">e</span><span class="s2">) </span><span class="s1">-&gt; </span><span class="s2">{</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">getCode</span><span class="s2">() == </span><span class="s1">KeyCode</span><span class="s2">.</span><span class="s1">ESCAPE</span><span class="s2">) {</span>
+                <span class="s4">// Ferme JavaFX</span>
+                <span class="s1">Platform</span><span class="s2">.</span><span class="s1">exit</span><span class="s2">();</span>
+            <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+                <span class="s1">Input</span><span class="s2">.</span><span class="s1">setKeyPressed</span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">getCode</span><span class="s2">(), </span><span class="s0">true</span><span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">});</span>
+        <span class="s1">scene</span><span class="s2">.</span><span class="s1">setOnKeyReleased</span><span class="s2">((</span><span class="s1">e</span><span class="s2">) </span><span class="s1">-&gt; </span><span class="s2">{</span>
+            <span class="s1">Input</span><span class="s2">.</span><span class="s1">setKeyPressed</span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">getCode</span><span class="s2">(), </span><span class="s0">false</span><span class="s2">);</span>
+        <span class="s2">});</span>
+
+        <span class="s1">primaryStage</span><span class="s2">.</span><span class="s1">setScene</span><span class="s2">(</span><span class="s1">scene</span><span class="s2">);</span>
+        <span class="s1">primaryStage</span><span class="s2">.</span><span class="s1">setTitle</span><span class="s2">(</span><span class="s5">&quot;Animations!&quot;</span><span class="s2">);</span>
+        <span class="s1">primaryStage</span><span class="s2">.</span><span class="s1">show</span><span class="s2">();</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

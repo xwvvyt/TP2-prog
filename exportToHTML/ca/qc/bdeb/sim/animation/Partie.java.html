@@ -1,0 +1,71 @@
+<html>
+<head>
+<title>Partie.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #2aacb8;}
+.s5 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Partie.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">ca</span><span class="s2">.</span><span class="s1">qc</span><span class="s2">.</span><span class="s1">bdeb</span><span class="s2">.</span><span class="s1">sim</span><span class="s2">.</span><span class="s1">animation</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">canvas</span><span class="s2">.</span><span class="s1">GraphicsContext</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">image</span><span class="s2">.</span><span class="s1">Image</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">paint</span><span class="s2">.</span><span class="s1">Color</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">Partie </span><span class="s2">{</span>
+    <span class="s0">private </span><span class="s1">Personnage personnage</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">Camera camera</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">Image background</span><span class="s2">;</span>
+
+    <span class="s1">Partie</span><span class="s2">() {</span>
+        <span class="s1">personnage </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Personnage</span><span class="s2">();</span>
+        <span class="s1">camera </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Camera</span><span class="s2">(</span><span class="s1">personnage</span><span class="s2">);</span>
+        <span class="s1">background </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Image</span><span class="s2">(</span><span class="s3">&quot;bidenj.jpg&quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">update</span><span class="s2">(</span><span class="s0">double </span><span class="s1">deltaTemps</span><span class="s2">) {</span>
+        <span class="s1">personnage</span><span class="s2">.</span><span class="s1">update</span><span class="s2">(</span><span class="s1">deltaTemps</span><span class="s2">);</span>
+        <span class="s1">camera</span><span class="s2">.</span><span class="s1">update</span><span class="s2">(</span><span class="s1">deltaTemps</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">draw</span><span class="s2">(</span><span class="s1">GraphicsContext context</span><span class="s2">, </span><span class="s1">Camera camera</span><span class="s2">) {</span>
+        <span class="s0">double </span><span class="s1">bgX </span><span class="s2">= -</span><span class="s1">camera</span><span class="s2">.</span><span class="s1">getPositionCamera</span><span class="s2">().</span><span class="s1">getX</span><span class="s2">() * </span><span class="s4">1.5</span><span class="s2">; </span><span class="s5">// 2 = parallax speed</span>
+        <span class="s0">double </span><span class="s1">bgY </span><span class="s2">= -</span><span class="s1">camera</span><span class="s2">.</span><span class="s1">getPositionCamera</span><span class="s2">().</span><span class="s1">getY</span><span class="s2">();</span>
+
+        <span class="s0">double </span><span class="s1">bgWidth </span><span class="s2">= </span><span class="s1">background</span><span class="s2">.</span><span class="s1">getWidth</span><span class="s2">();</span>
+        <span class="s0">double </span><span class="s1">bgHeight </span><span class="s2">= </span><span class="s1">background</span><span class="s2">.</span><span class="s1">getHeight</span><span class="s2">();</span>
+
+        <span class="s0">int </span><span class="s1">tilesX </span><span class="s2">= (</span><span class="s0">int</span><span class="s2">) </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">ceil</span><span class="s2">(</span><span class="s4">15600 </span><span class="s2">/ </span><span class="s1">bgWidth</span><span class="s2">);</span>
+        <span class="s0">int </span><span class="s1">tilesY </span><span class="s2">= (</span><span class="s0">int</span><span class="s2">) </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">ceil</span><span class="s2">(</span><span class="s1">ca.qc.bdeb.sim.animation.MainJavaFX.MainJavaFX</span><span class="s2">.</span><span class="s1">HEIGHT </span><span class="s2">/ </span><span class="s1">bgHeight</span><span class="s2">) + </span><span class="s4">2</span><span class="s2">;</span>
+
+        <span class="s0">double </span><span class="s1">startX </span><span class="s2">= (</span><span class="s1">bgX </span><span class="s2">% </span><span class="s1">bgWidth</span><span class="s2">) - </span><span class="s1">bgWidth</span><span class="s2">;</span>
+        <span class="s0">double </span><span class="s1">startY </span><span class="s2">= (</span><span class="s1">bgY </span><span class="s2">% </span><span class="s1">bgHeight</span><span class="s2">) - </span><span class="s1">bgHeight</span><span class="s2">;</span>
+
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">x </span><span class="s2">= </span><span class="s4">0</span><span class="s2">; </span><span class="s1">x </span><span class="s2">&lt; </span><span class="s1">tilesX</span><span class="s2">; </span><span class="s1">x</span><span class="s2">++) {</span>
+            <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">y </span><span class="s2">= </span><span class="s4">0</span><span class="s2">; </span><span class="s1">y </span><span class="s2">&lt; </span><span class="s1">tilesY</span><span class="s2">; </span><span class="s1">y</span><span class="s2">++) {</span>
+                <span class="s1">context</span><span class="s2">.</span><span class="s1">drawImage</span><span class="s2">(</span><span class="s1">background</span><span class="s2">,</span>
+                        <span class="s1">startX </span><span class="s2">+ </span><span class="s1">x </span><span class="s2">* </span><span class="s1">bgWidth</span><span class="s2">,</span>
+                        <span class="s1">startY </span><span class="s2">+ </span><span class="s1">y </span><span class="s2">* </span><span class="s1">bgHeight</span><span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+
+        <span class="s1">personnage</span><span class="s2">.</span><span class="s1">draw</span><span class="s2">(</span><span class="s1">context</span><span class="s2">, </span><span class="s1">camera</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">Camera getCamera</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">camera</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

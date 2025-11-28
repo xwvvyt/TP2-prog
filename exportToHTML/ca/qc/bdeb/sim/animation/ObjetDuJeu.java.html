@@ -1,0 +1,60 @@
+<html>
+<head>
+<title>ObjetDuJeu.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+ObjetDuJeu.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">ca</span><span class="s2">.</span><span class="s1">qc</span><span class="s2">.</span><span class="s1">bdeb</span><span class="s2">.</span><span class="s1">sim</span><span class="s2">.</span><span class="s1">animation</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">geometry</span><span class="s2">.</span><span class="s1">Point2D</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">canvas</span><span class="s2">.</span><span class="s1">GraphicsContext</span><span class="s2">;</span>
+
+<span class="s0">public abstract class </span><span class="s1">ObjetDuJeu </span><span class="s2">{</span>
+    <span class="s0">protected </span><span class="s1">Point2D position </span><span class="s2">= </span><span class="s1">Point2D</span><span class="s2">.</span><span class="s1">ZERO</span><span class="s2">;</span>
+    <span class="s0">protected </span><span class="s1">Point2D velocite </span><span class="s2">= </span><span class="s1">Point2D</span><span class="s2">.</span><span class="s1">ZERO</span><span class="s2">;</span>
+    <span class="s0">protected </span><span class="s1">Point2D acceleration </span><span class="s2">= </span><span class="s1">Point2D</span><span class="s2">.</span><span class="s1">ZERO</span><span class="s2">;</span>
+    <span class="s0">protected </span><span class="s1">Point2D taille </span><span class="s2">=  </span><span class="s1">Point2D</span><span class="s2">.</span><span class="s1">ZERO</span><span class="s2">;</span>
+
+    <span class="s0">public abstract void </span><span class="s1">draw</span><span class="s2">(</span><span class="s1">GraphicsContext context</span><span class="s2">, </span><span class="s1">Camera camera</span><span class="s2">);</span>
+
+    <span class="s0">protected void </span><span class="s1">updatePhysique</span><span class="s2">(</span><span class="s0">double </span><span class="s1">deltaTemps</span><span class="s2">) {</span>
+        <span class="s1">velocite </span><span class="s2">= </span><span class="s1">velocite</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">acceleration</span><span class="s2">.</span><span class="s1">multiply</span><span class="s2">(</span><span class="s1">deltaTemps</span><span class="s2">));</span>
+        <span class="s1">position </span><span class="s2">= </span><span class="s1">position</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">velocite</span><span class="s2">.</span><span class="s1">multiply</span><span class="s2">(</span><span class="s1">deltaTemps</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">update</span><span class="s2">(</span><span class="s0">double </span><span class="s1">deltaTemps</span><span class="s2">) {</span>
+        <span class="s1">updatePhysique</span><span class="s2">(</span><span class="s1">deltaTemps</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public double </span><span class="s1">getHaut</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">position</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">();</span>
+    <span class="s2">}</span>
+    <span class="s0">public double </span><span class="s1">getBas</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">position</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">() + </span><span class="s1">taille</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">();</span>
+    <span class="s2">}</span>
+    <span class="s0">public double </span><span class="s1">getGauche</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">position</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">();</span>
+    <span class="s2">}</span>
+    <span class="s0">public double </span><span class="s1">getDroite</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">position</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">() + </span><span class="s1">taille</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">();</span>
+    <span class="s2">}</span>
+    <span class="s0">public </span><span class="s1">Point2D getCentre</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">position</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">taille</span><span class="s2">.</span><span class="s1">multiply</span><span class="s2">(</span><span class="s3">1</span><span class="s2">/</span><span class="s3">2.0</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

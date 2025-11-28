@@ -1,0 +1,52 @@
+<html>
+<head>
+<title>Camera.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Camera.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">ca</span><span class="s2">.</span><span class="s1">qc</span><span class="s2">.</span><span class="s1">bdeb</span><span class="s2">.</span><span class="s1">sim</span><span class="s2">.</span><span class="s1">animation</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">geometry</span><span class="s2">.</span><span class="s1">Point2D</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">Camera </span><span class="s2">{</span>
+    <span class="s0">private </span><span class="s1">Point2D positionCamera</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">Personnage personnage</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">Camera</span><span class="s2">(</span><span class="s1">Personnage personnage</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">personnage </span><span class="s2">= </span><span class="s1">personnage</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">positionCamera </span><span class="s2">= </span><span class="s1">Point2D</span><span class="s2">.</span><span class="s1">ZERO</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">Point2D coordoEcran</span><span class="s2">(</span><span class="s1">Point2D positionMonde</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">positionMonde</span><span class="s2">.</span><span class="s1">subtract</span><span class="s2">(</span><span class="s1">positionCamera</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">Point2D getPositionCamera</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">positionCamera</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">setPositionCamera</span><span class="s2">(</span><span class="s1">Point2D positionCamera</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">positionCamera </span><span class="s2">= </span><span class="s1">positionCamera</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">update</span><span class="s2">(</span><span class="s0">double </span><span class="s1">deltaTemps</span><span class="s2">) {</span>
+        <span class="s1">Point2D cameraTarget </span><span class="s2">= </span><span class="s1">personnage</span><span class="s2">.</span><span class="s1">getCentre</span><span class="s2">().</span><span class="s1">subtract</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">((</span><span class="s1">MainJavaFX1</span><span class="s2">.</span><span class="s1">WIDTH </span><span class="s2">* </span><span class="s3">20 </span><span class="s2">/ </span><span class="s3">100</span><span class="s2">), </span><span class="s1">ca.qc.bdeb.sim.animation.MainJavaFX.MainJavaFX</span><span class="s2">.</span><span class="s1">HEIGHT </span><span class="s2">- </span><span class="s3">144</span><span class="s2">));</span>
+
+        <span class="s4">//positionCamera = cameraTarget;</span>
+        <span class="s1">positionCamera </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span><span class="s1">cameraTarget</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">(), </span><span class="s3">100</span><span class="s2">);;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

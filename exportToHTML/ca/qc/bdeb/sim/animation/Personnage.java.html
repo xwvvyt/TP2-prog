@@ -1,0 +1,102 @@
+<html>
+<head>
+<title>Personnage.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #2aacb8;}
+.s5 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Personnage.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">ca</span><span class="s2">.</span><span class="s1">qc</span><span class="s2">.</span><span class="s1">bdeb</span><span class="s2">.</span><span class="s1">sim</span><span class="s2">.</span><span class="s1">animation</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">geometry</span><span class="s2">.</span><span class="s1">Point2D</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">canvas</span><span class="s2">.</span><span class="s1">GraphicsContext</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">image</span><span class="s2">.</span><span class="s1">Image</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">input</span><span class="s2">.</span><span class="s1">KeyCode</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">paint</span><span class="s2">.</span><span class="s1">Color</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">Personnage </span><span class="s0">extends </span><span class="s1">ObjetDuJeu </span><span class="s2">{</span>
+    <span class="s3">// position = coin en haut à gauche du personnage</span>
+    <span class="s0">protected </span><span class="s1">Point2D taille </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span><span class="s4">120</span><span class="s2">, </span><span class="s4">60</span><span class="s2">);</span>
+    <span class="s3">// Physique</span>
+    <span class="s0">protected </span><span class="s1">Point2D acceleration </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span><span class="s4">0</span><span class="s2">, </span><span class="s4">600</span><span class="s2">);</span>
+    <span class="s0">protected boolean </span><span class="s1">toucheLeSol</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">Personnage</span><span class="s2">() {</span>
+        <span class="s1">position </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span>
+                <span class="s4">0</span><span class="s2">,</span>
+                <span class="s1">ca.qc.bdeb.sim.animation.MainJavaFX.MainJavaFX</span><span class="s2">.</span><span class="s1">HEIGHT </span><span class="s2">- </span><span class="s1">taille</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">());</span>
+        <span class="s1">velocite </span><span class="s2">= </span><span class="s1">Point2D</span><span class="s2">.</span><span class="s1">ZERO</span><span class="s2">;</span>
+        <span class="s1">toucheLeSol </span><span class="s2">= </span><span class="s0">true</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Override</span>
+    <span class="s0">public void </span><span class="s1">update</span><span class="s2">(</span><span class="s0">double </span><span class="s1">deltaTemps</span><span class="s2">) {</span>
+        <span class="s0">boolean </span><span class="s1">gauche </span><span class="s2">= </span><span class="s1">Input</span><span class="s2">.</span><span class="s1">isKeyPressed</span><span class="s2">(</span><span class="s1">KeyCode</span><span class="s2">.</span><span class="s1">LEFT</span><span class="s2">);</span>
+        <span class="s0">boolean </span><span class="s1">droite </span><span class="s2">= </span><span class="s1">Input</span><span class="s2">.</span><span class="s1">isKeyPressed</span><span class="s2">(</span><span class="s1">KeyCode</span><span class="s2">.</span><span class="s1">RIGHT</span><span class="s2">);</span>
+
+        <span class="s1">velocite </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span>
+                <span class="s1">Math</span><span class="s2">.</span><span class="s1">clamp</span><span class="s2">(</span><span class="s1">velocite</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">(), -</span><span class="s4">300</span><span class="s2">, +</span><span class="s4">300</span><span class="s2">),</span>
+                <span class="s1">velocite</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">()</span>
+        <span class="s2">);</span>
+
+        <span class="s3">// Mouvement horizontal</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">gauche</span><span class="s2">) {</span>
+            <span class="s1">acceleration </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(-</span><span class="s4">1000</span><span class="s2">, </span><span class="s1">acceleration</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">());</span>
+        <span class="s2">} </span><span class="s0">else if </span><span class="s2">(</span><span class="s1">droite</span><span class="s2">) {</span>
+            <span class="s1">acceleration </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(+</span><span class="s4">1000</span><span class="s2">, </span><span class="s1">acceleration</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">());</span>
+        <span class="s2">} </span><span class="s0">else if </span><span class="s2">(</span><span class="s1">Math</span><span class="s2">.</span><span class="s1">abs</span><span class="s2">(</span><span class="s1">velocite</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">()) &gt; </span><span class="s4">0.5</span><span class="s2">) {</span>
+            <span class="s0">int </span><span class="s1">signe </span><span class="s2">= </span><span class="s1">velocite</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">() &gt; </span><span class="s4">0 </span><span class="s2">? -</span><span class="s4">1 </span><span class="s2">: +</span><span class="s4">1</span><span class="s2">;</span>
+            <span class="s1">acceleration </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span><span class="s1">signe </span><span class="s2">* </span><span class="s4">500</span><span class="s2">, </span><span class="s1">acceleration</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">());</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s1">velocite </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span><span class="s4">0</span><span class="s2">, </span><span class="s1">velocite</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">());</span>
+            <span class="s1">acceleration </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span><span class="s4">0</span><span class="s2">, </span><span class="s1">acceleration</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">());</span>
+        <span class="s2">}</span>
+
+        <span class="s3">// Sauter avec Espace ou Flèche vers le haut</span>
+        <span class="s0">boolean </span><span class="s1">jump </span><span class="s2">= </span><span class="s1">Input</span><span class="s2">.</span><span class="s1">isKeyPressed</span><span class="s2">(</span><span class="s1">KeyCode</span><span class="s2">.</span><span class="s1">SPACE</span><span class="s2">)</span>
+                <span class="s2">|| </span><span class="s1">Input</span><span class="s2">.</span><span class="s1">isKeyPressed</span><span class="s2">(</span><span class="s1">KeyCode</span><span class="s2">.</span><span class="s1">UP</span><span class="s2">);</span>
+
+        <span class="s3">// Sauter = donner une vitesse vers le haut</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">toucheLeSol </span><span class="s2">&amp;&amp; </span><span class="s1">jump</span><span class="s2">) {</span>
+            <span class="s1">velocite </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span><span class="s1">velocite</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">(), -</span><span class="s4">300</span><span class="s2">);</span>
+            <span class="s1">toucheLeSol </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s1">velocite </span><span class="s2">= </span><span class="s1">velocite</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">acceleration</span><span class="s2">.</span><span class="s1">multiply</span><span class="s2">(</span><span class="s1">deltaTemps</span><span class="s2">));</span>
+        <span class="s1">position </span><span class="s2">= </span><span class="s1">position</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">velocite</span><span class="s2">.</span><span class="s1">multiply</span><span class="s2">(</span><span class="s1">deltaTemps</span><span class="s2">));</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">position</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">() + </span><span class="s1">taille</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">() &gt;= </span><span class="s1">ca.qc.bdeb.sim.animation.MainJavaFX.MainJavaFX</span><span class="s2">.</span><span class="s1">HEIGHT</span><span class="s2">) {</span>
+            <span class="s1">toucheLeSol </span><span class="s2">= </span><span class="s0">true</span><span class="s2">;</span>
+            <span class="s1">velocite </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span><span class="s1">velocite</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">(), </span><span class="s4">0</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s1">position </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Point2D</span><span class="s2">(</span>
+                <span class="s1">Math</span><span class="s2">.</span><span class="s1">clamp</span><span class="s2">(</span><span class="s1">position</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">(), </span><span class="s4">0</span><span class="s2">, </span><span class="s1">ca.qc.bdeb.sim.animation.MainJavaFX.MainJavaFX</span><span class="s2">.</span><span class="s1">WIDTH </span><span class="s2">- </span><span class="s1">taille</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">()),</span>
+                <span class="s1">Math</span><span class="s2">.</span><span class="s1">clamp</span><span class="s2">(</span><span class="s1">position</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">(), </span><span class="s4">0</span><span class="s2">, </span><span class="s1">ca.qc.bdeb.sim.animation.MainJavaFX.MainJavaFX</span><span class="s2">.</span><span class="s1">HEIGHT </span><span class="s2">- </span><span class="s1">taille</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">())</span>
+        <span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Override</span>
+    <span class="s0">public void </span><span class="s1">draw</span><span class="s2">(</span><span class="s1">GraphicsContext context</span><span class="s2">, </span><span class="s1">Camera camera</span><span class="s2">) {</span>
+        <span class="s3">//context.setFill(Color.web(&quot;#3de5c1ff&quot;));</span>
+
+        <span class="s1">var coordoEcran </span><span class="s2">= </span><span class="s1">camera</span><span class="s2">.</span><span class="s1">coordoEcran</span><span class="s2">(</span><span class="s1">position</span><span class="s2">);</span>
+
+        <span class="s1">context</span><span class="s2">.</span><span class="s1">drawImage</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Image</span><span class="s2">(</span><span class="s5">&quot;camelot1.png&quot;</span><span class="s2">),</span>
+                <span class="s1">coordoEcran</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">(),</span><span class="s1">coordoEcran</span><span class="s2">.</span><span class="s1">getY</span><span class="s2">());</span>
+
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>
