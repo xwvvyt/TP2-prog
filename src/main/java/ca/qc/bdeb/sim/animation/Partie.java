@@ -1,5 +1,6 @@
 package ca.qc.bdeb.sim.animation;
 
+import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
@@ -17,9 +18,9 @@ public class Partie {
     ArrayList <Journaux> journalList;
     private double masse;
     protected int nbrjournal;
-    private Maison maison;
-    Maison[] toutMaison;
+
     ArrayList <Maison> maisons;
+    int adresse =100;
     Journaux journaux;
     Partie() {
         personnage = new Personnage();
@@ -29,34 +30,63 @@ public class Partie {
 //      journaux= new Journaux(personnage);
         this.masse = 1.0+ r.nextDouble(0,1);
         nbrjournal= 12;
-        toutMaison= new Maison[12];
+       maisons= new ArrayList<>(12);
 
-    }
+        int x = 0, y = 0;
+
+        for (int i = 0; i < 12; i++) {
+            x = 1300 * (i + 1);
+            y = 400;
+            boolean abonne = r.nextInt(2) == 0; // true ou false
+            Maison m = new Maison(new Point2D(x, y), adresse, abonne);
+            maisons.add(m);
+            adresse += 2;
+        }
+        /// //////////////////////////////////// AIDE GPT
+        boolean abonne = r.nextInt(2) == 0; // true ou false
+        Maison m = new Maison(new Point2D(x, y), adresse, abonne);
+        maisons.add(m);
+        adresse += 2;
+
+
+
+        }
 
     public void update(double deltaTemps) {
+
 
         personnage.update(deltaTemps);
         camera.update(deltaTemps);
 
         if (nbrjournal > 0) {
 
-            Journaux nouv = personnage.lancerJournaux(masse, deltaTemps);
+            // On crée une masse aléatoire ici à chaque update pour que ça fonctionne
+            double masseALancer = 1.0 + r.nextDouble();
 
-            if (nouv != null) {
-                journalList.add(nouv);
+            Journaux nbrJournaux = personnage.lancerJournaux(masseALancer, deltaTemps);
+
+            if (nbrJournaux != null) {
+                journalList.add(nbrJournaux);
                 nbrjournal--;
             }
 
             if (Input.isKeyPressed(KeyCode.Q)) {
                 nbrjournal += 10;
             }
+
+
+
+
         }
 
-
+        // On met à jour tous les journaux existants
         for (Journaux j : journalList) {
             j.update(deltaTemps);
         }
     }
+
+
+
 
 
     public void draw(GraphicsContext context, Camera camera) {
@@ -86,10 +116,27 @@ public class Partie {
             j.draw(context, camera);
 
         }
+
         personnage.draw(context, camera);
+        for (Maison m : maisons) {
+            m.draw(context, camera);}
     }
 
     public Camera getCamera() {
         return camera;
     }
 }
+
+//    public void setAdresse(){
+//        for(int i = 1; i<= AdresseMaison.length; i++ ){
+//            AdresseMaison[i]= premierAdresse+2;
+//            chance= r.nextInt(1,2);
+//            if(chance==0){
+//                abbonne=true;
+//            }
+//            else{
+//                abbonne=false;
+//            }
+//            premierAdresse+=2;
+//
+//        }
