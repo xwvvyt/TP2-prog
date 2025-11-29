@@ -17,6 +17,9 @@ public class Partie {
     ArrayList <Journaux> journalList;
     private double masse;
     protected int nbrjournal;
+    private Maison maison;
+    Maison[] toutMaison;
+    ArrayList <Maison> maisons;
     Journaux journaux;
     Partie() {
         personnage = new Personnage();
@@ -26,6 +29,7 @@ public class Partie {
 //      journaux= new Journaux(personnage);
         this.masse = 1.0+ r.nextDouble(0,1);
         nbrjournal= 12;
+        toutMaison= new Maison[12];
 
     }
 
@@ -48,7 +52,7 @@ public class Partie {
             }
         }
 
-        // ⭐ MUST : la physique doit TOUJOURS se mettre à jour
+
         for (Journaux j : journalList) {
             j.update(deltaTemps);
         }
@@ -57,7 +61,7 @@ public class Partie {
 
     public void draw(GraphicsContext context, Camera camera) {
 
-        double bgX = -camera.getPositionCamera().getX() * 1.5; // 2 = parallax speed
+        double bgX = -camera.getPositionCamera().getX() * 1.5;
         double bgY = -camera.getPositionCamera().getY();
 
         double bgWidth = background.getWidth();
