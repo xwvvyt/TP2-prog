@@ -11,7 +11,7 @@ import javafx.stage.Stage;
 import java.util.Random;
 
 public class MainJavaFX extends Application {
-    public static final double WIDTH = 1500, HEIGHT = 580;
+    public static final double WIDTH = 900, HEIGHT = 580;
 
     public static void main(String[] args) {
         launch(args);
