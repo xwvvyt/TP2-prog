@@ -4,6 +4,7 @@ import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
+import javafx.scene.paint.Color;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -21,7 +22,9 @@ public class Partie {
     ArrayList<Maison> maisons;
     ArrayList<ParticuleChargee> particules;
 
-    private int niveau = 2;   // ← AJOUTÉ
+    private int niveau = 1;
+    private boolean enChargementNiveau = true;
+    private double timerChargement = 0;
 
     int adresse = 100;
     Journaux journaux;
@@ -47,10 +50,8 @@ public class Partie {
             adresse += 2;
         }
 
-
         initParticules();
     }
-
 
 
     private void initParticules() {
@@ -63,10 +64,20 @@ public class Partie {
             ParticuleChargee p = new ParticuleChargee(new Point2D(x, y));
             particules.add(p);
         }
-
     }
 
     public void update(double deltaTemps) {
+
+        if (enChargementNiveau) {
+            timerChargement += deltaTemps;
+
+            if (timerChargement >= 3) {
+                enChargementNiveau = false;
+                timerChargement = 0;
+                nbrjournal += 12;
+            }
+            return;
+        }
 
         personnage.update(deltaTemps);
         camera.update(deltaTemps);
@@ -93,6 +104,19 @@ public class Partie {
 
 
     public void draw(GraphicsContext context, Camera camera) {
+
+        if (enChargementNiveau) {
+            context.setFill(Color.BLACK);
+            context.fillRect(0, 0, MainJavaFX.WIDTH, MainJavaFX.HEIGHT);
+
+            context.setFill(Color.LIMEGREEN);
+            context.setFont(javafx.scene.text.Font.font(90));
+            context.fillText("NIVEAU " + niveau,
+                    MainJavaFX.WIDTH / 2 - 150,
+                    MainJavaFX.HEIGHT / 2);
+
+            return;
+        }
 
         double bgX = -camera.getPositionCamera().getX() * 1.5;
         double bgY = -camera.getPositionCamera().getY();
@@ -123,10 +147,26 @@ public class Partie {
         for (Maison m : maisons) {
             m.draw(context, camera);
         }
-        // DESSINER LES PARTICULES
+
         for (ParticuleChargee p : particules) {
             p.draw(context, camera);
         }
+
+        context.setFill(Color.BLACK);
+        context.fillRect(0, 0, MainJavaFX.WIDTH, 40);
+
+        context.setFill(Color.WHITE);
+        context.setFont(javafx.scene.text.Font.font(20));
+
+        int argent = personnage.getArgent();
+        int adresseActuelle = personnage.getAdresseActuelle();
+
+        String texteHUD = "Niveau: " + niveau +
+                "    Argent: " + argent +
+                "    Journaux: " + nbrjournal +
+                "    Adresse: " + adresseActuelle;
+
+        context.fillText(texteHUD, 20, 28);
     }
 
     public Camera getCamera() {

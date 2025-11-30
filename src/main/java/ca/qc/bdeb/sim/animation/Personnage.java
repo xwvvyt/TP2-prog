@@ -14,7 +14,9 @@ public class Personnage extends ObjetDuJeu {
 
     // --- COOLDOWN ---
     private double tempsDepuisDernierTir = 0;
-    private static final double DELAI_LANCER = 0.5;  // 0.5 sec entre tirs
+    private static final double DELAI_LANCER = 0.5;
+    private int argent = 0;
+    private int adresseActuelle = 0;// 0.5 sec entre tirs
 
     public Personnage() {
         position = new Point2D(
@@ -109,6 +111,10 @@ public class Personnage extends ObjetDuJeu {
                 Math.clamp(position.getX(), 0, MainJavaFX.WIDTH - taille.getX()),
                 Math.clamp(position.getY(), 0, MainJavaFX.HEIGHT - taille.getY())
         );
+        // Mettre l'adresse actuelle selon la position du personnage
+
+
+
     }
 
     @Override
@@ -121,4 +127,12 @@ public class Personnage extends ObjetDuJeu {
                 coordoEcran.getY()
         );
     }
+    public int getArgent() {
+        return argent;
+    }
+
+    public int getAdresseActuelle() {
+        return adresseActuelle;
+    }
+
 }
