@@ -10,6 +10,7 @@ public class Journaux extends ObjetDuJeu {
 
     private Image image;
 
+
     public Journaux(Point2D positionDepart, Point2D vitesseDepart, double masse) {
         this.position = positionDepart;
 
@@ -23,6 +24,7 @@ public class Journaux extends ObjetDuJeu {
     @Override
     public void update(double deltaTemps) {
         updatePhysique(deltaTemps);
+        position = position.add(velocite.multiply(deltaTemps));
     }
 
     @Override
@@ -30,4 +32,14 @@ public class Journaux extends ObjetDuJeu {
         var coordo = camera.coordoEcran(position);
         context.drawImage(image, coordo.getX(), coordo.getY());
     }
+
+    public Point2D getPosition() {
+        return position;
+    }
+    public void appliquerForce(Point2D force, double deltaTemps) {
+
+        velocite = velocite.add(force.multiply(deltaTemps));
+        position = position.add(velocite.multiply(deltaTemps));
+    }
+
 }
