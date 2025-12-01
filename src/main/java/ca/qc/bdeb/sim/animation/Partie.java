@@ -36,7 +36,7 @@ public class Partie {
         background = new Image("bidenj.jpg");
 
         this.masse = 1.0 + r.nextDouble(0, 1);
-        nbrjournal = 12;
+        nbrjournal = 0;
         maisons = new ArrayList<>(12);
 
         int x = 0, y = 0;
@@ -93,7 +93,7 @@ public class Partie {
             }
 
             if (Input.isKeyPressed(KeyCode.Q)) {
-                nbrjournal += 10;
+                nbrjournal = nbrjournal+10;
             }
         }
 
