@@ -1,6 +1,9 @@
+package ca.qc.bdeb.sim.animation;
+
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+
 
 /**
  * Classe utilitaire qui fournit une méthode pour dessiner une flèche sur

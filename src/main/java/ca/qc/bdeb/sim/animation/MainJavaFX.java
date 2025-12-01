@@ -1,12 +1,15 @@
 package ca.qc.bdeb.sim.animation;
 import javafx.animation.AnimationTimer;
+import javafx.animation.PauseTransition;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.util.Random;
 
@@ -44,6 +47,7 @@ public class MainJavaFX extends Application {
             long dernierTemps = System.nanoTime();
             @Override
             public void handle(long temps) {
+
                 double deltaTemps = (temps - dernierTemps) * 1e-9;
                 partie.update(deltaTemps);
                 partie.draw(context, partie.getCamera());
@@ -65,7 +69,9 @@ public class MainJavaFX extends Application {
         });
 
         primaryStage.setScene(scene);
-        primaryStage.setTitle("Animations!");
+        primaryStage.setTitle("Camelot à vélo");
+        primaryStage.setResizable(false); // Pas redimensionnable
+        primaryStage.getIcons().add(new Image("journal.png"));
         primaryStage.show();
     }
 }

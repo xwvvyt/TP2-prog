@@ -22,7 +22,7 @@ public class Maisons {
     protected HashMap<Point2D, Boolean> fenetresCassees; // stock chaque fenetre et si elle est brisé
 
     public Maisons() {
-        adresse = (int)(Math.random() * (961 - 99) + 99); // Fixed range
+        adresse = (int)(Math.random() * (961 - 99) + 99);
         position = 1300; // première maison est toujours à x = 1300
         adresses = new ArrayList<>();
         positionsMaisons = new ArrayList<>();
@@ -48,13 +48,14 @@ public class Maisons {
             } else {estAbonne = false;}
             abonnes.put(adresse, estAbonne);
 
-            positionsMaisons.add(new Point2D(position, MainJavaFX.HEIGHT - 100));
-            System.out.println("maison " + i + " déssiné à x=" + position);
+            positionsMaisons.add(new Point2D(position, MainJavaFX.HEIGHT - 195)); //195 = taille d'une porte
+            //System.out.println("maison " + i + " dessinee à x=" + position); //débog, effacer ligne avant de remettre
 
             xDroit = position + 143;
             int xBoite = xDroit + 200;
             int yBoite = (int)(Math.random() * (ymax - ymin) + ymin); // y aléatoire entre ymin et ymax
             positionsBoitesAuxLettres.add(new Point2D(xBoite, yBoite));
+            boitesTouchees.put(new Point2D(xBoite, yBoite), false);
 
             // generer fenetres pour cette maison
             int nbrFenetres =(int)(Math.random() * 3); // donne 0, 1 ou 2

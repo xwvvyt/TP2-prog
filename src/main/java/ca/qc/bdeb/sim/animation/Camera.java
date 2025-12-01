@@ -27,6 +27,6 @@ public class Camera {
         Point2D cameraTarget = personnage.getCentre().subtract(new Point2D((MainJavaFX.WIDTH * 20 / 100), MainJavaFX.HEIGHT - 144));
 
         //positionCamera = cameraTarget;
-        positionCamera = new Point2D(cameraTarget.getX(), 100);;
-    }
+        double targetX = personnage.position.getX() - (MainJavaFX.WIDTH * 0.2);  // (MainJavaFX.WIDTH * 0.2) : la caméra suit le camelot à 20% de l'écran
+        positionCamera = new Point2D(targetX, 0);}
 }

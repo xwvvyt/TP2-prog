@@ -13,7 +13,7 @@ public class Journaux extends ObjetDuJeu {
         this.position = positionDepart;
         this.velocite = vitesseDepart;
         this.acceleration = new Point2D(0, 1500);
-
+        this.taille = new Point2D(52, 31);
         this.rayon = 52/2; //la moitié de la largeur de l'image "journal"
 
         image = new Image("journal.png");
@@ -22,6 +22,10 @@ public class Journaux extends ObjetDuJeu {
     @Override
     public void update(double deltaTemps) {
         updatePhysique(deltaTemps);
+
+        //pour limiter la vitsse à 1500px/s
+        double max = 1500;
+        velocite = velocite.multiply(max / velocite.magnitude());
     }
 
     @Override
@@ -48,6 +52,17 @@ public class Journaux extends ObjetDuJeu {
 
     }
 
+    public void appliquerChampElectrique(Point2D champElectrique, double masse) {
+        // la force électrique est égale au champ * charge du journal
+        double qJournal = 900; // charge du journal
+        Point2D forceElectrique = champElectrique.multiply(qJournal);
+
+        // accélération = force / masse
+        Point2D accelElectrique = forceElectrique.multiply(1.0 / masse);
+
+        // accélération totale = gravité + électrique
+        acceleration = new Point2D(0, 1500).add(accelElectrique);
+    }
 }
 
 

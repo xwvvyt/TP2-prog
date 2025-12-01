@@ -8,24 +8,36 @@ import javafx.scene.paint.Color;
 
 public class Personnage extends ObjetDuJeu {
     // position = coin en haut à gauche du personnage
-    protected Point2D taille = new Point2D(120, 60);
+    protected Point2D taille = new Point2D(172, 144);
     // Physique
-    protected Point2D acceleration = new Point2D(0, 600);
+    protected Point2D acceleration = new Point2D(0, 1500);
     protected boolean toucheLeSol;
 
+    //lancé
     private double tempsDepuisDernierTir = 0;
     private static final double DELAI_LANCER = 0.5;
 
+    //changement d'image du camelot
+    private double tempsTotal = 0;
+
+    //deboggage
+    private boolean dAppuye = false;
+
+    //images
+    protected Image camelot1;
+    protected Image camelot2;
+
     public Personnage() {
-        position = new Point2D(
-                0,
-                MainJavaFX.HEIGHT - taille.getY());
+        position = new Point2D(0, MainJavaFX.HEIGHT - 144);
         velocite = Point2D.ZERO;
         toucheLeSol = true;
+        camelot1 = new Image("camelot1.png");
+        camelot2 = new Image("camelot2.png");
     }
 
     @Override
     public void update(double deltaTemps) {
+        tempsTotal += deltaTemps; //mettre à jour le temps
         boolean gauche = Input.isKeyPressed(KeyCode.LEFT);
         boolean droite = Input.isKeyPressed(KeyCode.RIGHT);
 
@@ -40,7 +52,7 @@ public class Personnage extends ObjetDuJeu {
             acceleration = new Point2D(signe * 300, acceleration.getY()); //donne une accélération de 300 px vers la droite ou gauche dépendamment du signe
         } else {
             //velocite = new Point2D(400, velocite.getY());
-            acceleration = new Point2D(400, acceleration.getY()); //donne une accélération constante de 400pixels vers l'avant
+            acceleration = new Point2D(0, acceleration.getY()); //si la vitesse est déjà à 400, pas d'accélération horizontale
         }
 
         velocite = new Point2D(
@@ -54,7 +66,7 @@ public class Personnage extends ObjetDuJeu {
 
         // Sauter = donner une vitesse vers le haut
         if (toucheLeSol && jump) {
-            velocite = new Point2D(velocite.getX(), -300);
+            velocite = new Point2D(velocite.getX(), -500);
             toucheLeSol = false;
         }
 
@@ -64,12 +76,22 @@ public class Personnage extends ObjetDuJeu {
         if (position.getY() + taille.getY() >= MainJavaFX.HEIGHT) {
             toucheLeSol = true;
             velocite = new Point2D(velocite.getX(), 0);
+
         }
 
         position = new Point2D(
                 Math.clamp(position.getX(), 0, 15600 + 1.5*MainJavaFX.WIDTH - taille.getX()),
                 Math.clamp(position.getY(), 0, MainJavaFX.HEIGHT - taille.getY())
         );
+
+        if (Input.isKeyPressed(KeyCode.D)) {
+            if (!dAppuye) {
+                // activer/désactiver le mode debog dans Partie
+                dAppuye = true;
+            }
+        } else {
+            dAppuye = false;
+        }
     }
 
     @Override
@@ -78,8 +100,17 @@ public class Personnage extends ObjetDuJeu {
 
         var coordoEcran = camera.coordoEcran(position);
 
-        context.drawImage(new Image("camelot1.png"),
-                coordoEcran.getX(),coordoEcran.getY());
+        int index = ((int) Math.floor(tempsTotal * 4)) % 2;
+        Image imageDessinee;
+
+        if (index == 0) {
+            imageDessinee = camelot1;
+        } else {
+            imageDessinee = camelot2;
+        }
+
+        context.drawImage(imageDessinee,
+                coordoEcran.getX(), coordoEcran.getY());
 
     }
 
