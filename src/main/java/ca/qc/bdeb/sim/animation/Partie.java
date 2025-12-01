@@ -27,6 +27,11 @@ public class Partie {
     private int nbrjournal; //j'ai changé de protected à private par consistence et car l'attribut et pas utilisé hors de la classe
     private double argent = 0;
     private Image boiteVerte, boiteRouge, fenetreBriseeVerte, fenetreBriseeRouge;
+    private ArrayList<ParticuleChargee> particules;
+    private int niveau = 1;
+    private boolean enChargementNiveau = true;
+    private double timerChargement = 0;
+
     Partie() {
         personnage = new Personnage();
         camera = new Camera(personnage);
@@ -35,6 +40,7 @@ public class Partie {
         journalList=new ArrayList<>();
         masseALancer = 1.0 + r.nextDouble(); //définir la masse dès le début de la partie
         nbrjournal= 12;//définir le nombre de journaux (12) dès le début de la partie
+        initParticules();
 
         //images
         background = new Image("bidenj.jpg");
@@ -47,11 +53,33 @@ public class Partie {
         fenetreBriseeRouge= new Image("fenetre-brisee-rouge.png");
     }
 
+    private void initParticules() {
+        int N = Math.min((niveau - 1) * 30, 400);
+        particules = new ArrayList<>();
+
+        for (int i = 0; i < N; i++) {
+            double x = r.nextDouble() * 15600;
+            double y = r.nextDouble() * MainJavaFX.HEIGHT;
+            ParticuleChargee p = new ParticuleChargee(new Point2D(x, y));
+            particules.add(p);
+        }
+    }
     private boolean qAppuye = false; //vérifie si q est appuyé, nécessaire sinon le nombre de journaux augment tant que tu n'a pas relaché q, mais nous voulons augmenter de 10 que une fois quand tu appuyes
 
     public void update(double deltaTemps) {
         personnage.update(deltaTemps);
         camera.update(deltaTemps);
+
+        if (enChargementNiveau) {
+            timerChargement += deltaTemps;
+
+            if (timerChargement >= 3) {
+                enChargementNiveau = false;
+                timerChargement = 0;
+                nbrjournal += 12;
+            }
+            return;
+        }
 
         if (Input.isKeyPressed(KeyCode.Q)) {
             if (!qAppuye) {
@@ -132,6 +160,20 @@ public class Partie {
     }
 
     public void draw(GraphicsContext context, Camera camera) {
+
+        if (enChargementNiveau) {
+            context.setFill(Color.BLACK);
+            context.fillRect(0, 0, MainJavaFX.WIDTH, MainJavaFX.HEIGHT);
+
+            context.setFill(Color.LIMEGREEN);
+            context.setFont(javafx.scene.text.Font.font(90));
+            context.fillText("NIVEAU " + niveau,
+                    MainJavaFX.WIDTH / 2 - 150,
+                    MainJavaFX.HEIGHT / 2);
+
+            return;
+        }
+
         double bgX = -camera.getPositionCamera().getX();
         double bgY = -camera.getPositionCamera().getY();
 
@@ -189,6 +231,10 @@ public class Partie {
         }
 
         personnage.draw(context, camera);
+
+        for (ParticuleChargee p : particules) {
+             p.draw(context, camera);
+        }
 
         //--BARRE DE PROGRÈS
         context.setFill(Color.color(0, 0, 0, 0.1));
