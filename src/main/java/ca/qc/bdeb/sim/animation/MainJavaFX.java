@@ -28,19 +28,6 @@ public class MainJavaFX extends Application {
         root.getChildren().add(canvas);
         var context = canvas.getGraphicsContext2D();
 
-//        Flocon[] flocons = new Flocon[1000];
-//
-//        for (int i = 0; i < flocons.length; i++) {
-//            Random rnd = new Random();
-//            int choix = rnd.nextInt(3);
-//
-//            switch (choix) {
-//                case 0 -> flocons[i] = new Flocon();
-//                case 1 -> flocons[i] = new Grele();
-//                case 2 -> flocons[i] = new FloconOscillant();
-//            }
-//        }
-
         Partie partie = new Partie();
 
         var timer = new AnimationTimer() {
@@ -70,7 +57,7 @@ public class MainJavaFX extends Application {
 
         primaryStage.setScene(scene);
         primaryStage.setTitle("Camelot à vélo");
-        primaryStage.setResizable(false); // Pas redimensionnable
+        primaryStage.setResizable(false);
         primaryStage.getIcons().add(new Image("journal.png"));
         primaryStage.show();
     }

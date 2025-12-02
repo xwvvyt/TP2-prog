@@ -13,7 +13,7 @@ import java.util.Random;
 
 public class Partie {
     Random r = new Random();
-    private Personnage personnage;
+    private Camelot camelot;
     private Camera camera;
     private Image background;
     private Image porte;
@@ -31,6 +31,9 @@ public class Partie {
 
     //premier niveau
     private int niveau = 1;
+    private boolean finPartie = false;
+    private double timerFin = 0;
+
     // Variables pour éviter répétition des touches
     private boolean dAppuye = false;
     private boolean kAppuye = false;
@@ -43,8 +46,8 @@ public class Partie {
     private double timerChargement = 0;
 
     Partie() {
-        personnage = new Personnage();
-        camera = new Camera(personnage);
+        camelot = new Camelot();
+        camera = new Camera(camelot);
         maisons = new Maisons();
         maisons.genererMaisons();
         journalList=new ArrayList<>();
@@ -53,7 +56,7 @@ public class Partie {
         initParticules();
 
         //images
-        background = new Image("bidenj.jpg");
+        background = new Image("brique.png");
         porte = new Image("porte.png");
         boiteAuxLettres = new Image("boite-aux-lettres.png");
         fenetre = new Image("fenetre.png");
@@ -88,7 +91,7 @@ public class Partie {
     private boolean qAppuye = false; //vérifie si q est appuyé, nécessaire sinon le nombre de journaux augment tant que tu n'a pas relaché q, mais nous voulons augmenter de 10 que une fois quand tu appuyes
 
     public void update(double deltaTemps) {
-        personnage.update(deltaTemps);
+        camelot.update(deltaTemps);
         camera.update(deltaTemps);
 
         if (Input.isKeyPressed(KeyCode.D)) {
@@ -121,7 +124,7 @@ public class Partie {
                 maisons.genererMaisons();
                 initParticules();
                 masseALancer = 1.0 + r.nextDouble();
-                personnage.position = new Point2D(0, MainJavaFX.HEIGHT - 144);
+                camelot.position = new Point2D(0, MainJavaFX.HEIGHT - 144);
                 camera.setPositionCamera(Point2D.ZERO);
                 lAppuye = true;
             }
@@ -173,7 +176,6 @@ public class Partie {
             if (!qAppuye) {
                 int nbrjournalAvant = nbrjournal; //déboggage
                 nbrjournal += 10;
-                System.out.println("Q appuyé! augmente le nb de journal de: " + (nbrjournal - nbrjournalAvant)); //déboggage
                 qAppuye = true; //empecher le nombre de journaux d'augmenter encore plus pendant que q est appuyé
             }
         } else
@@ -181,17 +183,17 @@ public class Partie {
 
 
         if (nbrjournal > 0) {
-
             //double masseALancer = 1.0 + r.nextDouble(); ceci génère une nouvelle masse à chaque lancer, donc j'efface
 
-            Journaux nbrJournaux = personnage.lancerJournaux(masseALancer, deltaTemps);
-//            System.out.println("nbrJournaux: " + nbrJournaux);
-//            System.out.println("nbrnbrJournal: " + nbrjournal);
+            Journaux nbrJournaux = camelot.lancerJournaux(masseALancer, deltaTemps);
 
             if (nbrJournaux != null) {
                 journalList.add(nbrJournaux);
                 nbrjournal--;
             }
+        } else {
+            finPartie = true;
+            timerFin = 0;
         }
 
         //supression des journaux
@@ -249,11 +251,11 @@ public class Partie {
                     if (j.estEnCollision(posFenetre, 159, 130)) {
                         journauxASupprimer.add(j);
 
-                        // Si fenêtre pas déjà cassée
+                        // si fenêtre pas déjà cassée
                         if (!maisons.getFenetresCassees().get(posFenetre)) {
                             maisons.getFenetresCassees().put(posFenetre, true);
 
-                            // Trouver l'adresse de cette maison
+                            // trouver l'adresse de cette maison
                             int adresse = maisons.getAdresses().get(i);
                             boolean estAbonne = maisons.getAbonnes().get(adresse);
 
@@ -269,13 +271,13 @@ public class Partie {
             }
         }
 
-        // Supprimer tous les journaux marqués
+        // supprimer tous les journaux marqués
         for (Journaux x : journauxASupprimer) {
             journalList.remove(x);
         }
 
         // vérifier fin de niveau
-        if (personnage.position.getX() > 15600 + 1.5 * MainJavaFX.WIDTH) {
+        if (camelot.position.getX() > 15600 + 1.5 * MainJavaFX.WIDTH) {
             niveau++;
             enChargementNiveau = true;
             timerChargement = 0;
@@ -283,7 +285,7 @@ public class Partie {
             maisons.genererMaisons();
             initParticules();
             masseALancer = 1.0 + r.nextDouble(); // Nouvelle masse pour nouveau niveau
-            personnage.position = new Point2D(0, MainJavaFX.HEIGHT - 144);
+            camelot.position = new Point2D(0, MainJavaFX.HEIGHT - 144);
             camera.setPositionCamera(Point2D.ZERO);
         }
 
@@ -299,25 +301,41 @@ public class Partie {
             initParticules();
             masseALancer = 1.0 + r.nextDouble();
             journalList.clear();
-            personnage.position = new Point2D(0, MainJavaFX.HEIGHT - 144);
+            camelot.position = new Point2D(0, MainJavaFX.HEIGHT - 144);
             camera.setPositionCamera(Point2D.ZERO);
         }
     }
 
     public void draw(GraphicsContext context, Camera camera) {
+        //écran de fin
+        if (finPartie) {
+            context.setFill(Color.BLACK);
+            context.fillRect(0, 0, MainJavaFX.WIDTH, MainJavaFX.HEIGHT);
 
+            context.setFill(Color.RED);
+            context.setFont(javafx.scene.text.Font.font(60));
+            context.fillText("RUPTURE DE STOCK", MainJavaFX.WIDTH / 2 - 250, MainJavaFX.HEIGHT / 2 - 30);
+
+            context.setFill(Color.LIMEGREEN);
+            context.setFont(javafx.scene.text.Font.font(40));
+            context.fillText("Argent récolté: $" + argent, MainJavaFX.WIDTH / 2 - 150, MainJavaFX.HEIGHT / 2 + 30);
+            return;
+        }
+
+        //écran de début/chargement niveau
         if (enChargementNiveau) {
             context.setFill(Color.BLACK);
             context.fillRect(0, 0, MainJavaFX.WIDTH, MainJavaFX.HEIGHT);
 
             context.setFill(Color.LIMEGREEN);
             context.setFont(javafx.scene.text.Font.font(90));
-            context.fillText("NIVEAU " + niveau,
-                    MainJavaFX.WIDTH / 2 - 150,
-                    MainJavaFX.HEIGHT / 2);
-
+            context.fillText("NIVEAU " + niveau, MainJavaFX.WIDTH / 2 - 150, MainJavaFX.HEIGHT / 2);
             return;
         }
+
+        //arrière-plan
+        context.setFill(Color.DARKRED); //on met un fond solide car brique.png a un fond transparent
+        context.fillRect(0, 0, MainJavaFX.WIDTH, MainJavaFX.HEIGHT);
 
         double bgX = -camera.getPositionCamera().getX();
         double bgY = -camera.getPositionCamera().getY();
@@ -331,7 +349,9 @@ public class Partie {
         double startX = (bgX % bgWidth) - bgWidth;
         double startY = (bgY % bgHeight) - bgHeight;
 
+        // boucle à travers toutes les tuiles nécessaires pour couvrir l'écran
         for (int x = 0; x < tilesX; x++) {
+            // dessine chaque tuile de l'image de fond à sa position calculée
             for (int y = 0; y < tilesY; y++) {
                 context.drawImage(background,
                         startX + x * bgWidth,
@@ -361,7 +381,11 @@ public class Partie {
         Point2D boitePos = maisons.getPositionsBoitesAuxLettres().get(i);
         Image imageBoite = boiteAuxLettres;
         if (maisons.getBoitesTouchees().get(boitePos)) {
-            imageBoite = estAbonne ? boiteVerte : boiteRouge;
+            if (estAbonne) {
+                imageBoite = boiteVerte;
+            } else {
+                imageBoite = boiteRouge;
+            }
         }
         context.drawImage(imageBoite,
                 boitePos.getX() - camera.getPositionCamera().getX(),
@@ -372,8 +396,11 @@ public class Partie {
         for (Point2D fenetrePos : fenetresMaison) {
             Image imageFenetre = fenetre;
             if (maisons.getFenetresCassees().get(fenetrePos)) {
-                imageFenetre = estAbonne ? fenetreBriseeRouge : fenetreBriseeVerte;
-                // autre façon de faire if(abbonné){...} else{}, mais plus courte
+                if (estAbonne) {
+                    imageFenetre = fenetreBriseeRouge;
+                } else {
+                    imageFenetre = fenetreBriseeVerte;
+                }
             }
             context.drawImage(imageFenetre,
                     fenetrePos.getX() - camera.getPositionCamera().getX(),
@@ -387,14 +414,16 @@ public class Partie {
 
         }
 
-        personnage.draw(context, camera);
+        //dessiner le camelot
+        camelot.draw(context, camera);
 
+        //dessiner les particules
         for (ParticuleChargee p : particules) {
              p.draw(context, camera);
         }
 
         //--BARRE DE PROGRÈS
-        context.setFill(Color.color(0, 0, 0, 0.1));
+        context.setFill(Color.color(0, 0, 0, 0.3));
         context.fillRect(0, 0, MainJavaFX.WIDTH, 40);
 
         context.setFill(Color.GRAY);
@@ -414,7 +443,7 @@ public class Partie {
             }
         }
 
-        //rajoute tout les élements en haut
+        //rajoute tous les élements en haut
         context.drawImage(iconeJournal, 5, 5);
         context.fillText(compteurJournaux, 55, 26);
 
@@ -424,12 +453,12 @@ public class Partie {
         context.drawImage(iconeMaison, 205, 5);
         context.fillText(topText.toString(), 255, 26);
 
+        //--deboggage
         if (afficherChampElectrique) {
             double LARGEUR_NIVEAU = 15600;
-            double HAUTEUR_ECRAN = MainJavaFX.HEIGHT;
 
             for (double x = 0; x < LARGEUR_NIVEAU; x += 50) {
-                for (double y = 0; y < HAUTEUR_ECRAN; y += 50) {
+                for (double y = 0; y < MainJavaFX.HEIGHT; y += 50) {
                     Point2D positionMonde = new Point2D(x, y);
                     Point2D positionEcran = camera.coordoEcran(positionMonde);
 

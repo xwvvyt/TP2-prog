@@ -49,7 +49,6 @@ public class Maisons {
             abonnes.put(adresse, estAbonne);
 
             positionsMaisons.add(new Point2D(position, MainJavaFX.HEIGHT - 195)); //195 = taille d'une porte
-            //System.out.println("maison " + i + " dessinee à x=" + position); //débog, effacer ligne avant de remettre
 
             xDroit = position + 143;
             int xBoite = xDroit + 200;

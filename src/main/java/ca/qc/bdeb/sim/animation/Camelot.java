@@ -4,9 +4,8 @@ import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
-import javafx.scene.paint.Color;
 
-public class Personnage extends ObjetDuJeu {
+public class Camelot extends ObjetDuJeu {
     // position = coin en haut à gauche du personnage
     protected Point2D taille = new Point2D(172, 144);
     // Physique
@@ -27,7 +26,7 @@ public class Personnage extends ObjetDuJeu {
     protected Image camelot1;
     protected Image camelot2;
 
-    public Personnage() {
+    public Camelot() {
         position = new Point2D(0, MainJavaFX.HEIGHT - 144);
         velocite = Point2D.ZERO;
         toucheLeSol = true;
@@ -121,7 +120,7 @@ public class Personnage extends ObjetDuJeu {
         // On augmente le compteur de temps
         tempsDepuisDernierTir += deltaTemps;
 
-        // Si aucun bouton de tir → ne rien faire
+        // Si aucun bouton de tir, on ne fait rien
         boolean toucherX = Input.isKeyPressed(KeyCode.X);
         boolean toucherZ = Input.isKeyPressed(KeyCode.Z);
         boolean toucherShift = Input.isKeyPressed(KeyCode.SHIFT);
@@ -129,7 +128,7 @@ public class Personnage extends ObjetDuJeu {
         if (!toucherX && !toucherZ)
             return null;
 
-        // cooldown non terminé ?
+        // si le cooldown n'est pas terminé
         if (tempsDepuisDernierTir < DELAI_LANCER)
             return null;
 

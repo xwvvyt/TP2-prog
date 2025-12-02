@@ -38,7 +38,7 @@ public class Journaux extends ObjetDuJeu {
     public boolean estEnCollision(Point2D posRect, double largeur, double hauteur) {
         Point2D centreJournal = position;
 
-        // trouver le point le plus proche du rectangle
+        // trouver le point le plus proche du rectangle (boîte/fenêtre), on ne peut pas utiliser le rayon car un rectangle n'a pas de rayon
         double pointProcheX = Math.max(posRect.getX(), Math.min(centreJournal.getX(), posRect.getX() + largeur));
         double pointProcheY = Math.max(posRect.getY(), Math.min(centreJournal.getY(), posRect.getY() + hauteur));
 
@@ -48,7 +48,7 @@ public class Journaux extends ObjetDuJeu {
         Point2D difference = centreJournal.subtract(pointProche);
         double distanceCarree = difference.dotProduct(difference);
 
-        return distanceCarree < (rayon * rayon);         // il y collision si la distance est plus petite que rayon
+        return distanceCarree < (rayon * rayon); // il y collision si la distance est plus petite que rayon
 
     }
 

@@ -4,10 +4,10 @@ import javafx.geometry.Point2D;
 
 public class Camera {
     private Point2D positionCamera;
-    private Personnage personnage;
+    private Camelot camelot;
 
-    public Camera(Personnage personnage) {
-        this.personnage = personnage;
+    public Camera(Camelot camelot) {
+        this.camelot = camelot;
         this.positionCamera = Point2D.ZERO;
     }
 
@@ -24,9 +24,9 @@ public class Camera {
     }
 
     public void update(double deltaTemps) {
-        Point2D cameraTarget = personnage.getCentre().subtract(new Point2D((MainJavaFX.WIDTH * 20 / 100), MainJavaFX.HEIGHT - 144));
+        Point2D cameraTarget = camelot.getCentre().subtract(new Point2D((MainJavaFX.WIDTH * 20 / 100), MainJavaFX.HEIGHT - 144));
 
         //positionCamera = cameraTarget;
-        double targetX = personnage.position.getX() - (MainJavaFX.WIDTH * 0.2);  // (MainJavaFX.WIDTH * 0.2) : la caméra suit le camelot à 20% de l'écran
+        double targetX = camelot.position.getX() - (MainJavaFX.WIDTH * 0.2);  // (MainJavaFX.WIDTH * 0.2) : la caméra suit le camelot à 20% de l'écran
         positionCamera = new Point2D(targetX, 0);}
 }
