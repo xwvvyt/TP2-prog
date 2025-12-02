@@ -70,7 +70,9 @@ public class Personnage extends ObjetDuJeu {
             toucheLeSol = false;
         }
 
+        //multiplier l'accélération avec le temps  pour avoir la nouvelle vitesse
         velocite = velocite.add(acceleration.multiply(deltaTemps));
+        //multiplier la vitesse avec le temps pour avoir la nouvelle position
         position = position.add(velocite.multiply(deltaTemps));
 
         if (position.getY() + taille.getY() >= MainJavaFX.HEIGHT) {

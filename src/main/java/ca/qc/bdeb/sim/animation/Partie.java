@@ -136,7 +136,7 @@ public class Partie {
 
         if (Input.isKeyPressed(KeyCode.I)) {
             if (!iAppuye) {
-                //spprimer toutes les particules existantes
+                //supprimer toutes les particules existantes
                 particules.clear();
 
                 //créer deux lignes de particules
@@ -170,10 +170,10 @@ public class Partie {
                 int nbrjournalAvant = nbrjournal; //déboggage
                 nbrjournal += 10;
                 System.out.println("Q appuyé! augmente le nb de journal de: " + (nbrjournal - nbrjournalAvant)); //déboggage
-                qAppuye = true; //empeche le nombre de journaux d'augmenter encore plus pendant que q est appuyé
+                qAppuye = true; //empecher le nombre de journaux d'augmenter encore plus pendant que q est appuyé
             }
         } else
-            qAppuye = false; // q is lâché, tu peut maintenant réappuyer
+            qAppuye = false; // q est lâché, tu peux maintenant réappuyer
 
 
         if (nbrjournal > 0) {
