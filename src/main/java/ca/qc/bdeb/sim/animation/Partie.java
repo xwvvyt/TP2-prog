@@ -28,6 +28,8 @@ public class Partie {
     private double argent = 0;
     private Image boiteVerte, boiteRouge, fenetreBriseeVerte, fenetreBriseeRouge;
     private ArrayList<ParticuleChargee> particules;
+
+    //premier niveau
     private int niveau = 1;
     // Variables pour éviter répétition des touches
     private boolean dAppuye = false;
@@ -73,6 +75,7 @@ public class Partie {
 
     private void initParticules() {
         int N = Math.min((niveau - 1) * 30, 400);
+        //si niveaux>1==> nos particules apparraissent
         particules = new ArrayList<>();
 
         for (int i = 0; i < N; i++) {
@@ -110,7 +113,8 @@ public class Partie {
         // niveau suivant
         if (Input.isKeyPressed(KeyCode.L)) {
             if (!lAppuye) {
-                niveau++;
+
+                niveau++; //on augmente de niveaux à chaque fois que l'on appuie sur L
                 enChargementNiveau = true;
                 timerChargement = 0;
                 maisons = new Maisons();
@@ -369,6 +373,7 @@ public class Partie {
             Image imageFenetre = fenetre;
             if (maisons.getFenetresCassees().get(fenetrePos)) {
                 imageFenetre = estAbonne ? fenetreBriseeRouge : fenetreBriseeVerte;
+                // autre façon de faire if(abbonné){...} else{}, mais plus courte
             }
             context.drawImage(imageFenetre,
                     fenetrePos.getX() - camera.getPositionCamera().getX(),
@@ -377,6 +382,7 @@ public class Partie {
     }
 
         for(Journaux j : journalList ){
+            //on parcours le ArrayList pour afficher les journaux
             j.draw(context, camera);
 
         }
