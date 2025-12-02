@@ -1,4 +1,5 @@
 package ca.qc.bdeb.sim.animation;
+
 import javafx.animation.AnimationTimer;
 import javafx.animation.PauseTransition;
 import javafx.application.Application;
@@ -32,6 +33,7 @@ public class MainJavaFX extends Application {
 
         var timer = new AnimationTimer() {
             long dernierTemps = System.nanoTime();
+
             @Override
             public void handle(long temps) {
 

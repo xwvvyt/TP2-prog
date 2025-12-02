@@ -14,7 +14,7 @@ public class Journaux extends ObjetDuJeu {
         this.velocite = vitesseDepart;
         this.acceleration = new Point2D(0, 1500);
         this.taille = new Point2D(52, 31);
-        this.rayon = 52/2; //la moitié de la largeur de l'image "journal"
+        this.rayon = 52 / 2; //la moitié de la largeur de l'image "journal"
 
         image = new Image("journal.png");
     }

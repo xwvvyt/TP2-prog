@@ -28,5 +28,6 @@ public class Camera {
 
         //positionCamera = cameraTarget;
         double targetX = camelot.position.getX() - (MainJavaFX.WIDTH * 0.2);  // (MainJavaFX.WIDTH * 0.2) : la caméra suit le camelot à 20% de l'écran
-        positionCamera = new Point2D(targetX, 0);}
+        positionCamera = new Point2D(targetX, 0);
+    }
 }

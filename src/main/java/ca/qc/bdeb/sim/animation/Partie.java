@@ -50,7 +50,7 @@ public class Partie {
         camera = new Camera(camelot);
         maisons = new Maisons();
         maisons.genererMaisons();
-        journalList=new ArrayList<>();
+        journalList = new ArrayList<>();
         masseALancer = 1.0 + r.nextDouble(); //définir la masse dès le début de la partie
         //nbrjournal= 12;//définir le nombre de journaux (12) dès le début de la partie
         initParticules();
@@ -60,10 +60,10 @@ public class Partie {
         porte = new Image("porte.png");
         boiteAuxLettres = new Image("boite-aux-lettres.png");
         fenetre = new Image("fenetre.png");
-        boiteVerte= new Image("boite-aux-lettres-vert.png");
-        boiteRouge= new Image("boite-aux-lettres-rouge.png");
-        fenetreBriseeVerte= new Image("fenetre-brisee-vert.png");
-        fenetreBriseeRouge= new Image("fenetre-brisee-rouge.png");
+        boiteVerte = new Image("boite-aux-lettres-vert.png");
+        boiteRouge = new Image("boite-aux-lettres-rouge.png");
+        fenetreBriseeVerte = new Image("fenetre-brisee-vert.png");
+        fenetreBriseeRouge = new Image("fenetre-brisee-rouge.png");
     }
 
     private Point2D champElectrique(Point2D position) {
@@ -88,11 +88,10 @@ public class Partie {
             particules.add(p);
         }
     }
+
     private boolean qAppuye = false; //vérifie si q est appuyé, nécessaire sinon le nombre de journaux augment tant que tu n'a pas relaché q, mais nous voulons augmenter de 10 que une fois quand tu appuyes
 
     public void update(double deltaTemps) {
-        camelot.update(deltaTemps);
-        camera.update(deltaTemps);
 
         if (Input.isKeyPressed(KeyCode.D)) {
             if (!dAppuye) {
@@ -191,9 +190,6 @@ public class Partie {
                 journalList.add(nbrJournaux);
                 nbrjournal--;
             }
-        } else {
-            finPartie = true;
-            timerFin = 0;
         }
 
         //supression des journaux
@@ -291,20 +287,37 @@ public class Partie {
 
         // vérifier fin de partie
         if (nbrjournal == 0 && journalList.isEmpty()) {
-            // Fin de partie - afficher écran de fin pendant 3s puis restart
-            niveau = 1;
-            argent = 0;
-            enChargementNiveau = true;
-            timerChargement = 0;
-            maisons = new Maisons();
-            maisons.genererMaisons();
-            initParticules();
-            masseALancer = 1.0 + r.nextDouble();
-            journalList.clear();
-            camelot.position = new Point2D(0, MainJavaFX.HEIGHT - 144);
-            camera.setPositionCamera(Point2D.ZERO);
+            if (!finPartie) {
+                finPartie = true;
+                timerFin = 0;
+            }
         }
+
+        // si en fin de partie, attendre 3s puis redémarrer
+        if (finPartie) {
+            timerFin += deltaTemps;
+            if (timerFin >= 3) {
+                // Redémarrer le jeu
+                finPartie = false;
+                niveau = 1;
+                argent = 0;
+                enChargementNiveau = true;
+                timerChargement = 0;
+                maisons = new Maisons();
+                maisons.genererMaisons();
+                initParticules();
+                masseALancer = 1.0 + r.nextDouble();
+                journalList.clear();
+                camelot.position = new Point2D(0, MainJavaFX.HEIGHT - 144);
+                camera.setPositionCamera(Point2D.ZERO);
+            }
+            return;
+        }
+        camelot.update(deltaTemps);
+        camera.update(deltaTemps);
     }
+
+
 
     public void draw(GraphicsContext context, Camera camera) {
         //écran de fin
@@ -359,56 +372,56 @@ public class Partie {
             }
         }
 
-    for (int i = 0; i < 12; i++) {
-        int adresse = maisons.getAdresses().get(i);
-        boolean estAbonne = maisons.getAbonnes().get(adresse);
+        for (int i = 0; i < 12; i++) {
+            int adresse = maisons.getAdresses().get(i);
+            boolean estAbonne = maisons.getAbonnes().get(adresse);
 
-        // dessine les portes
-        Point2D maisonPos = maisons.getPositionsMaisons().get(i); // va chercher la position de chaque maison
-        context.drawImage(porte,
-                maisonPos.getX() - camera.getPositionCamera().getX(),
-                maisonPos.getY() - camera.getPositionCamera().getY());
+            // dessine les portes
+            Point2D maisonPos = maisons.getPositionsMaisons().get(i); // va chercher la position de chaque maison
+            context.drawImage(porte,
+                    maisonPos.getX() - camera.getPositionCamera().getX(),
+                    maisonPos.getY() - camera.getPositionCamera().getY());
 
-        //dessine les adresses
-        int adresseAfficher = maisons.getAdresses().get(i);
-        context.setFill(Color.YELLOW);
-        context.setFont(new Font(50));
-        context.fillText(String.valueOf(adresseAfficher),
-                (maisonPos.getX() - camera.getPositionCamera().getX())+33, //33 et 70 sont des valeurs arbitraires, c'est simplement pour essayer d'avoir les numéros à une belle place
-                maisonPos.getY() - camera.getPositionCamera().getY() +70 );
+            //dessine les adresses
+            int adresseAfficher = maisons.getAdresses().get(i);
+            context.setFill(Color.YELLOW);
+            context.setFont(new Font(50));
+            context.fillText(String.valueOf(adresseAfficher),
+                    (maisonPos.getX() - camera.getPositionCamera().getX()) + 33, //33 et 70 sont des valeurs arbitraires, c'est simplement pour essayer d'avoir les numéros à une belle place
+                    maisonPos.getY() - camera.getPositionCamera().getY() + 70);
 
-        // dessine les boîtes aux lettres (vert si touché et abonnée, rouge si touchée et non abonnée)
-        Point2D boitePos = maisons.getPositionsBoitesAuxLettres().get(i);
-        Image imageBoite = boiteAuxLettres;
-        if (maisons.getBoitesTouchees().get(boitePos)) {
-            if (estAbonne) {
-                imageBoite = boiteVerte;
-            } else {
-                imageBoite = boiteRouge;
-            }
-        }
-        context.drawImage(imageBoite,
-                boitePos.getX() - camera.getPositionCamera().getX(),
-                boitePos.getY() - camera.getPositionCamera().getY());
-
-        // dessine les fenêtres
-        List<Point2D> fenetresMaison = maisons.getPositionsFenetres().get(i);
-        for (Point2D fenetrePos : fenetresMaison) {
-            Image imageFenetre = fenetre;
-            if (maisons.getFenetresCassees().get(fenetrePos)) {
+            // dessine les boîtes aux lettres (vert si touché et abonnée, rouge si touchée et non abonnée)
+            Point2D boitePos = maisons.getPositionsBoitesAuxLettres().get(i);
+            Image imageBoite = boiteAuxLettres;
+            if (maisons.getBoitesTouchees().get(boitePos)) {
                 if (estAbonne) {
-                    imageFenetre = fenetreBriseeRouge;
+                    imageBoite = boiteVerte;
                 } else {
-                    imageFenetre = fenetreBriseeVerte;
+                    imageBoite = boiteRouge;
                 }
             }
-            context.drawImage(imageFenetre,
-                    fenetrePos.getX() - camera.getPositionCamera().getX(),
-                    fenetrePos.getY() - camera.getPositionCamera().getY());
-        }
-    }
+            context.drawImage(imageBoite,
+                    boitePos.getX() - camera.getPositionCamera().getX(),
+                    boitePos.getY() - camera.getPositionCamera().getY());
 
-        for(Journaux j : journalList ){
+            // dessine les fenêtres
+            List<Point2D> fenetresMaison = maisons.getPositionsFenetres().get(i);
+            for (Point2D fenetrePos : fenetresMaison) {
+                Image imageFenetre = fenetre;
+                if (maisons.getFenetresCassees().get(fenetrePos)) {
+                    if (estAbonne) {
+                        imageFenetre = fenetreBriseeRouge;
+                    } else {
+                        imageFenetre = fenetreBriseeVerte;
+                    }
+                }
+                context.drawImage(imageFenetre,
+                        fenetrePos.getX() - camera.getPositionCamera().getX(),
+                        fenetrePos.getY() - camera.getPositionCamera().getY());
+            }
+        }
+
+        for (Journaux j : journalList) {
             //on parcours le ArrayList pour afficher les journaux
             j.draw(context, camera);
 
@@ -419,7 +432,7 @@ public class Partie {
 
         //dessiner les particules
         for (ParticuleChargee p : particules) {
-             p.draw(context, camera);
+            p.draw(context, camera);
         }
 
         //--BARRE DE PROGRÈS
@@ -504,7 +517,7 @@ public class Partie {
                 context.strokeRect(coordo.getX(), coordo.getY(), 52, 31);
             }
         }
-        }
+    }
 
     public Camera getCamera() {
         return camera;
